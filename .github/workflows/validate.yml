@@ -1,0 +1,25 @@
+name: validate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: JSON manifests parse
+        run: for f in .claude-plugin/*.json; do python3 -m json.tool "$f" >/dev/null && echo "ok $f"; done
+      - name: SKILL.md frontmatter
+        run: |
+          f=skills/engineering-baseline/SKILL.md
+          head -1 "$f" | grep -qx -- '---'
+          grep -q '^name: engineering-baseline$' "$f"
+          grep -q '^description:' "$f"
+      - name: Every referenced file exists
+        run: |
+          cd skills/engineering-baseline
+          grep -oE '(references|templates|scripts)/[A-Za-z0-9._-]+' SKILL.md | sort -u | while read p; do test -e "$p" || { echo "missing $p"; exit 1; }; done
+      - name: shellcheck scan.sh
+        run: shellcheck -S error skills/engineering-baseline/scripts/scan.sh
+      - name: scan.sh runs on this repo
+        run: bash skills/engineering-baseline/scripts/scan.sh . >/dev/null

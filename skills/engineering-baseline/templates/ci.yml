@@ -1,0 +1,51 @@
+# .github/workflows/ci.yml — engineering-baseline CI (E9). Keep the jobs that match your stack.
+# Pin third-party actions by commit SHA for L4 projects (E23).
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  node:
+    if: hashFiles('package.json') != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4          # remove if you use npm
+      - uses: actions/setup-node@v4
+        with: { node-version-file: '.nvmrc', cache: 'pnpm' }
+      - run: pnpm install --frozen-lockfile  # npm: npm ci
+      - run: pnpm run lint
+      - run: pnpm exec tsc --noEmit
+      - run: pnpm test --if-present
+      - run: pnpm audit --prod --audit-level=high
+      - run: pnpm run build
+
+  python:
+    if: hashFiles('requirements.txt') != '' || hashFiles('pyproject.toml') != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version-file: '.python-version', cache: 'pip' }
+      - run: pip install -r requirements.txt ruff pytest pip-audit
+      - run: ruff check . && ruff format --check .
+      - run: pytest -q
+      - run: pip-audit -r requirements.txt

@@ -1,0 +1,10 @@
+{
+  "name": "engineering-baseline",
+  "description": "Step-by-step security and engineering baseline that takes any app, including vibe-coded ones, to startup-grade before launch: 14 stages, 27 security checks (OWASP Top 10:2025) and 24 engineering practices, with an automated scanner, fix mode and report.",
+  "version": "1.0.0",
+  "author": { "name": "christianrp45", "url": "https://github.com/christianrp45" },
+  "homepage": "https://github.com/christianrp45/engineering-baseline",
+  "repository": "https://github.com/christianrp45/engineering-baseline",
+  "license": "MIT",
+  "keywords": ["security", "owasp", "audit", "pre-launch", "production-readiness", "vibe-coding", "devsecops", "ci", "engineering", "checklist", "lgpd", "gdpr"]
+}

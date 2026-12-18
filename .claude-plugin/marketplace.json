@@ -1,0 +1,23 @@
+{
+  "$schema": "https://code.claude.com/schemas/marketplace.json",
+  "name": "engineering-baseline",
+  "owner": { "name": "christianrp45", "url": "https://github.com/christianrp45" },
+  "description": "Security and engineering baseline for shipping apps like a startup.",
+  "version": "1.0.0",
+  "plugins": [
+    {
+      "name": "engineering-baseline",
+      "displayName": "Engineering Baseline",
+      "description": "14-stage security + engineering audit for any app: 27 security checks aligned with OWASP Top 10:2025, 24 engineering practices, automated scanner, fix mode and a scored report.",
+      "version": "1.0.0",
+      "source": "./",
+      "author": { "name": "christianrp45", "url": "https://github.com/christianrp45" },
+      "homepage": "https://github.com/christianrp45/engineering-baseline",
+      "repository": "https://github.com/christianrp45/engineering-baseline",
+      "license": "MIT",
+      "category": "security",
+      "keywords": ["security", "owasp", "audit", "pre-launch", "vibe-coding", "devsecops", "engineering"],
+      "tags": ["security", "devops", "quality", "audit"]
+    }
+  ]
+}
